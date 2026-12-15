@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- The gateway formats nothing for people, and the chiseled image has no ICU. -->
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- One small process on a 1 GB server: workstation GC without a background
+         thread keeps the heap at tens of megabytes instead of one heap per core. -->
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="RabbitMQ.Client" Version="7.2.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="AeroFlow.AgentGateway.Tests" />
+  </ItemGroup>
+</Project>

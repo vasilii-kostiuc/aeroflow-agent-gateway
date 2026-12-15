@@ -1,0 +1,13 @@
+# Dev stack: the gateway in front of core's RabbitMQ (localhost:5672). The agent
+# connects to ws://localhost:8090/agent/link with core's dev AGENT_TOKEN.
+services:
+  aeroflow_agent_gateway:
+    build: .
+    container_name: aeroflow_agent_gateway
+    environment:
+      Gateway__AmqpUri: amqp://guest:guest@host.docker.internal:5672/
+      Gateway__Token: dev-agent-token
+    ports:
+      - "8090:8080"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

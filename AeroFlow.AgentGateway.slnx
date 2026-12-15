@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AeroFlow.AgentGateway/AeroFlow.AgentGateway.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AeroFlow.AgentGateway.Tests/AeroFlow.AgentGateway.Tests.csproj" />
+  </Folder>
+</Solution>
